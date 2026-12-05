@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ju Store</title>
+    <link rel="icon" href="logo/logo.png">
+    <link rel="stylesheet" href="PI.css">
+</head>
+<body>
+    <header>
+        <h1 class="logo"  
+        >Ju Store 
+    </h1>
+        <div class="pesquisa">
+            <input type="text" id="campo-pesquisa" placeholder="O que você procura hoje?" oninput="pesquisar()">
+            <button onclick="pesquisar()">Pesquisar</button>
+        </div>
+ <div class="acoes-topo">
+    <a class="acao" href="favoritos.html">
+        <span class="acao-icone">
+            <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        </span>
+        <span class="acao-texto">Favoritos</span>
+    </a>
+    <a class="acao" href="PI.html">
+        <span class="acao-icone">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </span>
+        <span class="acao-texto">Entrar</span>
+    </a>
+    <a class="acao" href="carrinho.html">
+        <span class="acao-icone">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+            <span class="contador" id="contador-carrinho">0</span> 
+        </span>
+        <span class="acao-texto">Carrinho</span>
+    </a>
+</div>
+
+    </header>
+    <div class="carrosel">
+    <div class="banner-item banner-geral ativo">
+        <img class="banner-img" src="banner/banner1.png" alt="Um pouco de tudo" onerror="this.style.display='none'" />
+        <div class="banner-texto">
+            <span class="banner-etiqueta">NOVIDADES</span>
+    <h5>Ju Store</h5>
+   
+</div>
+    </div>
+
+    <div class="banner-item banner-roupas">
+        <img class="banner-img" src="banner/banner2.png" alt="Roupas femininas e masculinas" onerror="this.style.display='none'" />
+        <div class="banner-texto"> 
+    <h5>Estilo para todos os dias</h5>
+    <p>Peças femininas e masculinas para você se sentir bem.</p>
+            <span class="banner-etiqueta">ROUPAS</span>
+
+        </div>
+    </div>
+
+    <div class="banner-item banner-perfumes">
+        <img class="banner-img" src="banner/banner3.jfif" alt="Perfumes" onerror="this.style.display='none'" />
+        <div class="banner-texto">
+            <span class="banner-etiqueta">PERFUMARIA</span>
+             <h5>Notas de luxo</h5>
+    <p>Fragrâncias marcantes para todas as ocasiões.</p>
+        </div>
+    </div>
+
+    <div class="banner-item banner-acessorios">
+        <img class="banner-img" src="banner/banner4.jfif" alt="Acessórios" onerror="this.style.display='none'" />
+        <div class="banner-texto">
+            <h5>Detalhes que fazem a diferença</h5>
+    <p>Brincos, colares, anéis e muito mais.</p>
+            <span class="banner-etiqueta">ACESSÓRIOS</span>
+        </div>
+    </div>
+
+    <button class="seta seta-esquerda" onclick="anterior()">&#10094;</button>
+    <button class="seta seta-direita" onclick="proximo()">&#10095;</button>
+
+    <div class="bolinhas">
+        <span class="bolinha ativa" onclick="irPara(0)"></span>
+        <span class="bolinha" onclick="irPara(1)"></span>
+        <span class="bolinha" onclick="irPara(2)"></span>
+        <span class="bolinha" onclick="irPara(3)"></span>
+    </div>
+</div>
+
+<section class="categorias">
+    <h2>Nossas categorias</h2>
+    <div class="categorias-lista">
+    <a class="categoria-card" href="#produtos" onclick="filtrar('roupas')">
+        <h3>Roupas</h3>
+        <p>Looks para todos os estilos</p>
+    </a>
+    <a class="categoria-card" href="#produtos" onclick="filtrar('perfumes')">
+        <h3>Perfumes</h3>
+        <p>Fragrâncias que marcam presença</p>
+    </a>
+    <a class="categoria-card" href="#produtos" onclick="filtrar('acessorios')">
+        <h3>Acessórios</h3>
+        <p>O toque final que faltava</p>
+    </a>
+</div>
+    </section>
+      <section class="produtos" id="produtos">
+    <h2>Nossos produtos</h2>
+
+    <div class="filtros">
+    <button class="filtro ativo" data-categoria="todos" onclick="filtrar('todos')">Todos</button>
+    <button class="filtro" data-categoria="roupas" onclick="filtrar('roupas')">Roupas</button>
+    <button class="filtro" data-categoria="perfumes" onclick="filtrar('perfumes')">Perfumes</button>
+    <button class="filtro" data-categoria="acessorios" onclick="filtrar('acessorios')">Acessórios</button>
+</div>
+
+   <div
+      class="produtos-lista" id="lista-produtos">
+   </div>
+   <p class="sem-resultado" id="sem-resultado">
+   Nenhum produto encontrado :( </p>
+   </section>
+   <div class="aviso" id="aviso"></div>
+<script>
+    var slideAtual = 0;
+    var slides = document.querySelectorAll(".banner-item");
+    var bolinhas = document.querySelectorAll(".bolinha");
+
+    function mostrarSlide(numero) {
+
+        for (var i = 0; i < slides.length; i++) {
+            slides[i].classList.remove("ativo");
+            bolinhas[i].classList.remove("ativa");
+        }
+    
+        slides[numero].classList.add("ativo");
+        bolinhas[numero].classList.add("ativa");
+        slideAtual = numero;
+    }
+
+    function proximo() {
+        var novo = slideAtual + 1;
+        if (novo >= slides.length) {
+            novo = 0; //
+        }
+        mostrarSlide(novo);
+    }
+
+    function anterior() {
+        var novo = slideAtual - 1;
+        if (novo < 0) {
+            novo = slides.length - 1; // 
+        }
+        mostrarSlide(novo);
+    }
+
+    function irPara(numero) {
+        mostrarSlide(numero);
+    }
+
+    setInterval(proximo, 5000);
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
