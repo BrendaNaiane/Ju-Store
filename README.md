@@ -33,7 +33,6 @@ O cliente navega pela página inicial, filtra e pesquisa os produtos, marca favo
 - Pedido pelo WhatsApp, sem pagamento online
 - Sem cadastro de clientes nesta versão
 - Identidade visual da própria loja: cores vinho, rosa e dourado, e a logo "Ju Store"
-- Código simples, para ser fácil de entender e de manter
 
 ## Membros
 
