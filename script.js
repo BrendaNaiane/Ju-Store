@@ -260,7 +260,7 @@ function finalizar() {
 
     mensagem += "\nTotal: " + dinheiro(total);
 
-    var numero = "5581987306024";
+    var numero = "5581999999999";
     window.open("https://wa.me/" + numero + "?text=" + encodeURIComponent(mensagem), "_blank");
 }
 
