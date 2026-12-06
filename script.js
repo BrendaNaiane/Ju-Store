@@ -222,7 +222,6 @@ function mostrarCarrinho() {
     }
 }
 
-// guarda o carrinho e atualiza a tela
 function salvar() {
     localStorage.setItem("carrinho", JSON.stringify(carrinho));
     atualizarContador();
